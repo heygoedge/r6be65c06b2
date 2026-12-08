@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heygo · 教练生态与多运动规划</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--ink:#0e1211;--ink2:#171d1b;--paper:#f5f6f2;--card:#fff;--lime:#c4f53a;--lime-d:#5f7f0c;--mute:#5b6661;--line:#dfe4dc;--body:#252d29;--amber:#f2b33d;--sky:#7cc7ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--body);line-height:1.8;-webkit-font-smoothing:antialiased;font-size:15.5px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+.nav{position:sticky;top:0;z-index:20;background:rgba(14,18,17,.95);backdrop-filter:blur(8px);border-bottom:1px solid #26302c}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:54px;overflow-x:auto;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.logo{font-weight:800;color:#fff;font-size:19px;flex:none}.logo span{color:var(--lime)}
+.nav a{color:#b9c2bd;font-size:14px;text-decoration:none;white-space:nowrap;flex:none}.nav a:hover{color:var(--lime)}
+.hero{background:var(--ink);color:#fff}
+.hero .wrap{padding-top:70px;padding-bottom:60px}
+.tag{font-weight:700;letter-spacing:.16em;font-size:13px;color:var(--lime)}
+.hero h1{font-size:clamp(30px,4.6vw,48px);line-height:1.22;font-weight:900;margin:14px 0 16px}
+.hero .lead{font-size:clamp(16px,1.7vw,18.5px);color:#d3dbd6;max-width:900px}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.qs a{display:block;text-decoration:none;background:var(--ink2);border:1px solid #2b3330;border-radius:16px;padding:18px 20px;color:#d3dbd6}
+.qs a:hover{border-color:var(--lime)}
+.qs b{display:block;color:#fff;font-size:18px;margin:4px 0 6px}
+.qs span{font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#2b3330;border:1px solid #2b3330;margin-top:28px}
+.kpi{background:var(--ink2);padding:16px 18px}
+.kpi b{display:block;font-size:26px;line-height:1.25;color:var(--lime)}
+.kpi span{color:#aab4af;font-size:13px}
+section{padding:64px 0 16px}
+.part{background:var(--ink);color:#fff;padding:54px 0 46px;margin-top:40px}
+.part .tag{color:var(--lime)}
+.part h2{color:#fff;font-size:clamp(26px,3.6vw,38px);margin-top:8px}
+.part p{color:#b9c2bd;max-width:880px;margin-top:8px}
+.sno{font-weight:700;color:var(--lime-d);letter-spacing:.14em;font-size:13px}
+h2{font-size:clamp(24px,3.1vw,32px);line-height:1.3;font-weight:900;color:var(--ink);margin:6px 0 14px}
+h3{font-size:18.5px;font-weight:800;color:var(--ink);margin:0 0 8px}
+.intro{font-size:16px;color:var(--mute);max-width:880px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card .k{font-size:12.5px;font-weight:700;letter-spacing:.1em;color:var(--lime-d)}
+.card p,.card li{font-size:14.5px}
+.card ul{padding-left:18px;margin-top:6px}.card li{margin:3px 0}
+.concl{background:#fff;border:1px solid var(--line);border-left:5px solid var(--lime);border-radius:0 16px 16px 0;padding:18px 22px;margin-top:20px}
+.concl ol{padding-left:20px}.concl li{margin:6px 0}
+.concl b{color:var(--ink)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:16px;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.2px;min-width:680px}
+th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#eef1ea;color:var(--ink);font-size:13.5px;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td b{color:var(--ink)}
+td.c{text-align:center}
+.st{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;white-space:nowrap}
+.on{background:#e3f6b8;color:#3d520a}
+.doing{background:#dcefff;color:#164d78}
+.plan{background:#f1efe6;color:#6b5a23}
+.talk{background:#fde9c6;color:#7a4b00}
+.dot{font-size:16px;line-height:1}
+.d3{color:#5f7f0c}.d2{color:#9bbd3c}.d1{color:#cbd6b5}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.quote{border-left:4px solid var(--lime);background:#fff;padding:12px 16px;border-radius:0 12px 12px 0;font-size:15px;color:var(--ink);margin-top:12px}
+.quote small{display:block;color:var(--mute);font-size:12.5px;margin-top:4px}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px;align-items:end}
+.step{border-radius:14px;padding:16px 16px 14px;color:var(--ink);border:1px solid var(--line);background:#fff}
+.step .n{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--lime-d)}
+.step b{display:block;font-size:17px;margin:2px 0 6px}
+.step p{font-size:13.6px;color:#3a443f}
+.step.s1{min-height:180px}.step.s2{min-height:210px}.step.s3{min-height:240px;border-color:#b8d86a}.step.s4{min-height:270px}
+.pk{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;position:relative;overflow:hidden}
+.pk:before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--lime)}
+.pk.b:before{background:var(--sky)}.pk.c:before{background:var(--amber)}
+.pk .k{font-size:12.5px;font-weight:800;letter-spacing:.1em;color:var(--lime-d)}
+.pk b.t{display:block;font-size:17.5px;color:var(--ink);margin:2px 0 8px}
+.pk dl{font-size:14px}.pk dt{font-weight:700;color:var(--ink);margin-top:8px;font-size:13px}.pk dd{color:#3a443f}
+.arch{display:grid;gap:8px;margin-top:20px}
+.layer{display:grid;grid-template-columns:170px 1fr 220px;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.layer>div{padding:12px 14px;font-size:14px}
+.layer .ln{background:var(--ink);color:#fff;font-weight:800}
+.layer .ln small{display:block;color:var(--lime);font-weight:600;font-size:12px}
+.layer .lr{font-weight:700;font-size:13.5px}
+.layer.g .lr{background:#eef7d6;color:#3d520a}
+.layer.s .lr{background:#fff3dc;color:#7a4b00}
+.tl{position:relative;margin-top:24px;padding-left:30px}
+.tl:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(#c4f53a,#5f7f0c)}
+.ev{position:relative;margin-bottom:14px}
+.ev:before{content:"";position:absolute;left:-28px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--lime);border:3px solid var(--ink)}
+.ev.fut:before{background:#fff;border-color:var(--lime-d)}
+.when{font-weight:800;color:var(--lime-d);font-size:13.5px}
+.evc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin-top:3px;font-size:14.4px}
+.evc b{color:var(--ink)}
+.bars{margin-top:10px}
+.bar{display:grid;grid-template-columns:120px 1fr 44px;gap:10px;align-items:center;font-size:13.5px;margin:6px 0}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--lime)}
+.bar b{text-align:right;color:var(--ink)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.foot{padding:40px 0 56px;font-size:12.5px;color:#7b8580}
+@media (max-width:860px){
+ .wrap{padding:0 18px}
+ .qs,.grid2,.grid3,.cmp{grid-template-columns:1fr}
+ .grid4,.ladder{grid-template-columns:1fr 1fr}
+ .kpis{grid-template-columns:repeat(2,1fr)}
+ .step.s1,.step.s2,.step.s3,.step.s4{min-height:0}
+ .layer{grid-template-columns:1fr}
+ .layer .lr{border-top:1px solid var(--line)}
+ table{font-size:13.4px}th,td{padding:8px 10px}
+}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+<div class="logo">Hey<span>go</span></div>
+<a href="#p1">一 · 教练合作与商业规划</a>
+<a href="#global">全球教练与考官</a>
+<a href="#china">中国合作案例</a>
+<a href="#combo">合作方式组合</a>
+<a href="#biz">商业规划</a>
+<a href="#p2">二 · 多运动 Agent</a>
+<a href="#dual">双板计划与进展</a>
+<a href="#next">双板之后</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<div class="tag">HEYGO · COACH ECOSYSTEM &amp; MULTI-SPORT AGENT · 2026.12</div>
+<h1>和教练一起长大，<br>从一项运动长成一个运动 Agent</h1>
+<p class="lead">这份材料回答两个问题：Heygo 和滑雪教练怎么合作、商业上怎么规划；滑雪之后，其他运动的 Agent 怎么做。所有进展按「已上线 / 进行中 / 规划」标注，数据截至 2026 年 12 月 8 日。</p>
+<div class="qs">
+<a href="#p1"><span class="tag">PART 1</span><b>跟滑雪教练如何合作，商业上怎么规划</b><span>全球考官与教练的合作、中国教练 / 协会 / 俱乐部的案例与方式，哪些方式可以组合，以及四层收入的规划。</span></a>
+<a href="#p2"><span class="tag">PART 2</span><b>后续其他运动 Agent 的开发计划</b><span>一套「感知 → 理解 → 反馈 → 记忆」底座，第一个新运动是双板（2027 年初上线），之后按硬件节点扩到更多板类与户外运动。</span></a>
+</div>
+<div class="kpis">
+<div class="kpi"><b>6 国 · 7 大体系</b><span>考官与教练参与教学体系和算法定标</span></div>
+<div class="kpi"><b>20+ 家</b><span>国内俱乐部、协会、高校雪协进入推进或沟通</span></div>
+<div class="kpi"><b>1 套硬件</b><span>覆盖单板（在售）与双板（2027 年初）</span></div>
+<div class="kpi"><b>3 步</b><span>滑雪搭子 → 运动智能终端 → 个人运动健康入口</span></div>
+</div>
+</div></header>
+
+<!-- ================= PART 1 ================= -->
+<div class="part" id="p1"><div class="wrap">
+<div class="tag">PART 1</div>
+<h2>跟滑雪教练如何合作，商业上怎么规划</h2>
+<p>教练不是 Heygo 的替代对象，而是 Heygo 最重要的合作者：他们是专业背书、分发渠道和内容来源，下一步还会成为在 Heygo 上提供付费服务的人。对外，Heygo 是滑手的 AI 陪伴搭子，负责课堂之外的每一次上雪；课堂本身属于教练。</p>
+</div></div>
+
+<section><div class="wrap">
+<div class="sno">1.1 · 结论先看</div>
+<h2>教练合作的四个判断</h2>
+<div class="concl"><ol>
+<li><b>需求在教练课之外。</b>海外问卷（N=480）里，不请教练的人中 70.5% 嫌贵，只有 11% 对教练课满意；62.5% 的人「不知道自己问题在哪」。国内私教每小时 500–2,000 元。Heygo 填的是「课后没人看、没有连续记录」这块空白，与教练互补。</li>
+<li><b>已经跑通的是三种合作：</b>教练与个人带货佣金、俱乐部和高校雪协的开板活动体验、协会与考官共建标准。全球 Pro Team 覆盖 CASI、AASI、SBINZ、NZSIA、Swiss Snowsports、JSBA、SAJ；国内 20+ 家俱乐部、协会、高校雪协在推进。</li>
+<li><b>可复制的是三个组合套餐</b>：开板活动包、门店 + 教练团、教学与标准共建。同一个合作方往往能叠加多个套餐，例如黑桃 SPADERS 同时有门店、签约教练和开板活动。</li>
+<li><b>下一步的商业闭环是「教练视角」</b>：把教练看一趟滑行的分析口径变成可运行的产品，学员滑完每一趟都能收到这位教练风格的解读。先用邀请码和推荐奖励验证，再做精选商店和分成，最后开放给持证教练。</li>
+</ol></div>
+</div></section>
+
+<section><div class="wrap">
+<div class="sno">1.2 · 为什么教练愿意用</div>
+<h2>教练从 Heygo 得到什么</h2>
+<div class="grid4">
+<div class="card"><div class="k">看得见</div><p>逐弯的立刃、受力、换刃时机和完整弯型，补上肉眼和视频看不到的部分。</p></div>
+<div class="card"><div class="k">课后跟得住</div><p>学员课后自己滑，数据持续进入训练档案；下一次上课从数据接着讲。</p></div>
+<div class="card"><div class="k">课程有证据</div><p>课前课后的 Heygo IQ 和问题统计，让课程效果可量化，便于续课和招生。</p></div>
+<div class="card"><div class="k">多一份收入</div><p>带货佣金、门店分成、活动赞助；规划中的教练视角再加推荐奖励、分成和视频点评。</p></div>
+</div>
+<div class="grid2">
+<div class="quote">「它检测出来了。我前后刃弯型不对称，确实一直有这个问题……它叫我入弯先让膝盖往山下，这个它也有检测出来。」<small>中山单板教练</small></div>
+<div class="quote">「报告的文字不是什么很难的专业词汇，我的学生也都能看懂。」<small>KKAKIN · 滑雪教练</small></div>
+<div class="quote">"The biggest issues I have with teaching are usually with the upper body."<small>Heygo Pro Team 教练（这条需求直接进入了下一代硬件规划，见第二部分）</small></div>
+<div class="quote">「我把你们总结的段落发给我的教练看了，教练认为你们说的是很对的，也是我目前的问题。」<small>内测用户</small></div>
+</div>
+</div></section>
+
+<section id="global"><div class="wrap">
+<div class="sno">1.3 · 全球教练与考官</div>
+<h2>全球合作：考官定标准，教练做验证和分发</h2>
+<p class="intro">海外合作以「专业共建」为主：考官和认证教练参与教学体系、算法定标和产品验证。团队自身约 60% 成员持 CASI / AASI / SBINZ / JSBA 教练认证。</p>
+<div class="tw"><table>
+<tr><th>合作方</th><th>地区</th><th>教学体系</th><th>合作内容</th><th>状态</th></tr>
+<tr><td><b>Heygo Pro Team</b><br><span class="note">CASI Level 4 考官、AASI 考官、SBINZ 考官、前新西兰残奥雪上项目教练等</span></td><td>加拿大、美国、瑞士、新西兰、日本、中国</td><td>CASI、AASI、SBINZ、NZSIA、Swiss Snowsports、JSBA、SAJ</td><td>教学体系与算法定标；产品验证与反馈；上身追踪需求和付费意愿（愿为上下身追踪一次性付 200–250 美元）</td><td><span class="st on">长期合作</span></td></tr>
+<tr><td><b>SAJ 全日本滑雪联盟</b></td><td>日本</td><td>SAJ（日本全国唯一滑雪教学体系）</td><td>双板深度共创：11/11–22 崇礼双板活动，为考官和学员佩戴 Heygo 采集标准数据并录教学视频，用于双板 IQ 定标；日本版产品与日本渠道在谈</td><td><span class="st doing">合作推进中</span></td></tr>
+<tr><td><b>JSBA 日本单板协会</b>（中国承办方）</td><td>日本 / 中国</td><td>JSBA</td><td>北大湖赛事试点，投放设备做数据展示；由 GLOW 俱乐部引荐</td><td><span class="st doing">合作推进中</span></td></tr>
+<tr><td><b>Yuki Pro Snow</b><br><span class="note">创始人为 CASI Level 3 教练</span></td><td>日本新潟 / 加拿大</td><td>CASI</td><td>教练出开箱评测内容；牵线日本、加拿大本地雪场、滑雪学校和品牌；折扣码 + 佣金</td><td><span class="st doing">合作推进中</span></td></tr>
+<tr><td><b>CAMP3 Snowboarding</b></td><td>新西兰（在崇礼、可可托海、广州办营）</td><td>SBINZ 三级以上</td><td>训练营课后给学员出技术报告；新西兰营与教练认证把 Heygo 列为推荐工具</td><td><span class="st talk">沟通中</span></td></tr>
+<tr><td><b>PSIA-AASI</b></td><td>美国</td><td>PSIA / AASI（3.4 万+ 个人会员、300+ 学校会员）</td><td>企业合作伙伴计划、培训师试用、会员专属折扣</td><td><span class="st plan">已联系</span></td></tr>
+</table></div>
+<p class="note">另外：品牌 TVC 与首批工程样机实测在 2026 年 7 月新西兰雪场完成；双板内容库已按 NZSIA、CSIA、PSIA、BASI 四大体系的官方资料整理入库。</p>
+</div></section>
+
+<section id="china"><div class="wrap">
+<div class="sno">1.4 · 中国合作案例</div>
+<h2>中国：五类合作方，各有一种成交方式</h2>
+<p class="intro">国内合作以「现场体验 + 成交」为主。按合作方类型分成五类，每类各有不同的触达规模和成交方式。下表只列已经开会谈定合作方式、或已在执行的合作方。</p>
+
+<h3 style="margin-top:28px">A · 高校雪协：人多、以新手和入门为主、自带赛事和媒体</h3>
+<div class="tw"><table>
+<tr><th>合作方</th><th>规模与特点</th><th>合作方式</th><th>进展</th></tr>
+<tr><td><b>北大雪协</b></td><td>2006 年成立，全国高校第一个滑雪协会；在校会员约 3,000，每年约 5,000 人次上雪；北大杯每年近千人；雪队以旗门竞速为主</td><td>寄设备试用 → 正式合作：雪队训练使用、会员权益、北大杯合作；雪队竞速硬鞋数据共创</td><td>已寄 3 套；合作协议在起草（拟称「智能滑雪训练合作伙伴」，品类独家待定）；北大杯 3 月初</td></tr>
+<tr><td><b>浙大雪协</b></td><td>开板活动单期 400+ 人，单板约占七到八成；会长要「一个品类一个品牌」的长期绑定</td><td>开板深度体验 + IQ 排行颁奖 + 晚宴抽奖；产品认可后社群团购（约 10% 分销）</td><td>北大湖两期开板（11/26–29、12/3–6）赞助 2 台抽奖；约 100 人内测体验群</td></tr>
+<tr><td><b>吉大雪协</b></td><td>东北高校</td><td>参照北大、浙大</td><td>联系中</td></tr>
+</table></div>
+
+<h3 style="margin-top:28px">B · 俱乐部开板活动：一次触达几十到上百位进阶雪友</h3>
+<div class="tw"><table>
+<tr><th>合作方</th><th>规模与特点</th><th>合作方式</th><th>进展</th></tr>
+<tr><td><b>北京雪狐 SYC</b></td><td>常驻崇礼，客单价高，手上合作教练多；今年开板 71 人报名</td><td>开板现场 5–10 台样机分批佩戴，用 IQ 分数做排行榜和积分抽奖；拍摄素材互推；带货分佣；中长期训练营课包打包设备，约课平台想接入设备数据</td><td>11/7 云顶、11/14 雪如意两场开板合作</td></tr>
+<tr><td><b>极光俱乐部</b></td><td>一个团约 60 名单板雪友，多为会换刃以上水平</td><td>北大湖开板三天缆车营地体验，上下午分批；IQ 排名抽奖；晚会产品介绍；领队提前培训，现场由领队带体验</td><td>12/3–6 北大湖开板合作；赞助 2 台全新 + 4 台样机</td></tr>
+<tr><td><b>ATM SNOW</b></td><td>太舞开板活动招商</td><td>公开课 + 体验点 + 晚宴大奖；5 天连住做进步榜</td><td>沟通中</td></tr>
+</table></div>
+
+<h3 style="margin-top:28px">C · 教学型俱乐部与头部教练：最懂技术，是内容和口碑的源头</h3>
+<div class="tw"><table>
+<tr><th>合作方</th><th>规模与特点</th><th>合作方式</th><th>进展</th></tr>
+<tr><td><b>GLOW 深圳刻滑俱乐部</b></td><td>深圳规模最大的刻滑俱乐部，进阶刻滑人群与教练资源密集</td><td>市场战略伙伴：联合公开课、教练俱乐部植入（学员上课佩戴）、装备试用日、刷分挑战赛、联名海报</td><td>已办联合公开课（教练授课，课后用弯型图和逐弯数据点评学员）；引荐 JSBA</td></tr>
+<tr><td><b>共创教练与滑手</b></td><td>头部刻滑教练与进阶滑手</td><td>「半开源」共创：一起推敲算法逻辑与产品指标</td><td>中回转研究：511 个真实中回转，三位教练和共创滑手两轮逐帧核对，定义了「合格圆弯」，结论直接进入产品</td></tr>
+<tr><td><b>叁石俱乐部</b>（金山岭）</td><td>主理人持国职、JSBA、中高级考评员证书，自媒体约 3 万粉，握有金山岭雪场资源</td><td>本人和俱乐部教练长期发「train with Heygo」内容；金山岭 Demo Day；开板与培训活动体验；教练带学员佩戴，成交给佣金</td><td>推进中</td></tr>
+<tr><td><b>武汉板鲨</b></td><td>华中较大俱乐部，刻滑、自由式、青少年竞技三条业务线</td><td>「教练先试后推」：三条线的带头人各一台样机，课程与比赛中多人佩戴辅助讲评</td><td>样机试用中，收集反馈</td></tr>
+</table></div>
+
+<h3 style="margin-top:28px">D · 门店型俱乐部与雪具连锁：自带门店、教练团和私域</h3>
+<div class="tw"><table>
+<tr><th>合作方</th><th>规模与特点</th><th>合作方式</th><th>进展</th></tr>
+<tr><td><b>黑桃 SPADERS</b></td><td>华东最大雪具连锁之一，13 家门店，签约教练百余人，开设 BASI 指导员课程，私域会员约 5.6 万，开板 / 封板 party 每场 400–1,000 人</td><td>门店寄售 + 线上店上架；开板 party 试用摊位；签约教练带课使用；BASI 课程用 Heygo 数据做教学辅助</td><td>北大湖实测反馈正面，教练提出把 Heygo 加进教学课程；推动直播</td></tr>
+<tr><td><b>牧雪俱乐部 + Vamei</b></td><td>新疆规模大，全国 15 家店，阿勒泰、将军山、可可托海店在雪场中心；30 名驻场 + 50 名编外教练，今年预计学员 800–1,000 人</td><td>新疆区域分销（以销量门槛换区域独家）；教练团购价 + 带学员返佣；雪场门店试用摊位；教练出内容</td><td>沟通中</td></tr>
+<tr><td><b>深鹰俱乐部</b></td><td>前海冰雪世界（全球最大室内雪场）签约俱乐部，20 名挂靠教练年带学员两三千人，客群以香港客人为主</td><td>门店展柜寄售 + 阶梯分佣；教练、学员试用；借其海外社媒做香港定向推广</td><td>推进进店</td></tr>
+<tr><td><b>Dreamer · 上道 · 恩连</b></td><td>新疆轻奢小团、新疆上百名教练的俱乐部、济南 2 个雪场独家 + 城市雪具店</td><td>店内卖货 + 带团体验；门店寄售；对方自购体验后做分销</td><td>推进中 / 沟通中</td></tr>
+</table></div>
+
+<h3 style="margin-top:28px">E · 青少年竞技队与地方协会：训练频次高，家长愿意为数据买单</h3>
+<div class="tw"><table>
+<tr><th>合作方</th><th>规模与特点</th><th>合作方式</th><th>进展</th></tr>
+<tr><td><b>深圳宝安区滑雪协会青少年竞速队</b></td><td>深圳 U8–U12 队 + 北京朝阳 12–21 岁队；每学期进 20 多所学校做滑雪科普；家长 100 个里约 98 个不滑雪，看不懂孩子练得怎么样</td><td>分龄研学：小队员看自己的速度和立刃，算法同学上 AI 科普课；大队员训练和赛事佩戴、参与数据采集与标注；教练用数据做赛后复盘</td><td>双方意向一致，确认联合做青少年科技滑雪研学；协会设有 JSBA 项目组，可引荐</td></tr>
+<tr><td><b>出溜雪青少年竞技队</b>（北京）</td><td>室内场地全年可滑，承办 NYSC 青少年四季挑战赛分站赛</td><td>到场试戴，给竞技队员做数据分析样例</td><td>沟通中</td></tr>
+</table></div>
+<p class="note">还在沟通中的有：超新星俱乐部（前海冰雪世界）、Style Elite（北京）、金雪花产业联盟、FWT 世界野雪巡回赛中国站。渠道库累计 400+ 个潜在渠道，其中 30+ 个列为重点推进。</p>
+</div></section>
+
+<section id="combo"><div class="wrap">
+<div class="sno">1.5 · 合作方式分析</div>
+<h2>哪些方式能结合：一张适配表，三个组合套餐</h2>
+<p class="intro">把已用过的合作方式和五类合作方放在一起看。<span class="dot d3">●</span> 已验证或非常适合，<span class="dot d2">●</span> 适合，<span class="dot d1">●</span> 可选。</p>
+<div class="tw"><table>
+<tr><th>合作方式</th><th>A 高校雪协</th><th>B 开板俱乐部</th><th>C 教学型 / 头部教练</th><th>D 门店型</th><th>E 竞技队 / 协会</th><th>Heygo 得到什么</th></tr>
+<tr><td><b>样机体验 + IQ 排行抽奖</b></td><td class="c"><span class="dot d3">●</span></td><td class="c"><span class="dot d3">●</span></td><td class="c"><span class="dot d2">●</span></td><td class="c"><span class="dot d2">●</span></td><td class="c"><span class="dot d1">●</span></td><td>一次触达几十到几百位目标用户；真实滑行数据和反馈</td></tr>
+<tr><td><b>教练 / 个人带货佣金</b></td><td class="c"><span class="dot d2">●</span></td><td class="c"><span class="dot d2">●</span></td><td class="c"><span class="dot d3">●</span></td><td class="c"><span class="dot d3">●</span></td><td class="c"><span class="dot d1">●</span></td><td>低成本分销；统一 10%</td></tr>
+<tr><td><b>门店寄售 / 采购</b></td><td class="c">–</td><td class="c"><span class="dot d1">●</span></td><td class="c"><span class="dot d1">●</span></td><td class="c"><span class="dot d3">●</span></td><td class="c">–</td><td>线下货架和店员推荐</td></tr>
+<tr><td><b>联合公开课 / 课堂佩戴</b></td><td class="c"><span class="dot d2">●</span></td><td class="c"><span class="dot d2">●</span></td><td class="c"><span class="dot d3">●</span></td><td class="c"><span class="dot d2">●</span></td><td class="c"><span class="dot d2">●</span></td><td>教学场景背书；教练成为长期用户</td></tr>
+<tr><td><b>内容共创（教练出内容）</b></td><td class="c"><span class="dot d1">●</span></td><td class="c"><span class="dot d2">●</span></td><td class="c"><span class="dot d3">●</span></td><td class="c"><span class="dot d2">●</span></td><td class="c"><span class="dot d1">●</span></td><td>专业口碑；小红书、抖音、IG 内容</td></tr>
+<tr><td><b>数据共创 / 标准共建</b></td><td class="c"><span class="dot d2">●</span></td><td class="c">–</td><td class="c"><span class="dot d3">●</span></td><td class="c">–</td><td class="c"><span class="dot d3">●</span></td><td>算法真值和定标；新场景数据（竞速、双板）</td></tr>
+<tr><td><b>赛事量化 / 数据展示</b></td><td class="c"><span class="dot d2">●</span></td><td class="c"><span class="dot d1">●</span></td><td class="c"><span class="dot d1">●</span></td><td class="c">–</td><td class="c"><span class="dot d3">●</span></td><td>赛事曝光；裁判视角的评分验证</td></tr>
+<tr><td><b>会员权益 / 团购</b></td><td class="c"><span class="dot d3">●</span></td><td class="c"><span class="dot d2">●</span></td><td class="c"><span class="dot d2">●</span></td><td class="c"><span class="dot d3">●</span></td><td class="c"><span class="dot d2">●</span></td><td>批量成交；Pro 订阅转化</td></tr>
+</table></div>
+
+<div class="grid3" style="margin-top:22px">
+<div class="pk"><div class="k">套餐 A</div><b class="t">开板活动包</b>
+<dl><dt>组合</dt><dd>样机分批体验 + IQ 排行与抽奖 + 晚宴产品介绍 + 社群团购</dd>
+<dt>适合</dt><dd>高校雪协、俱乐部开板与外滑团</dd>
+<dt>已合作</dt><dd>北京雪狐两场、浙大两期、极光北大湖</dd>
+<dt>要点</dt><dd>领队提前培训、现场由领队带体验，Heygo 不必每场派人；样机线上解绑后轮转。成本主要是样机周转和少量赞助。</dd></dl></div>
+<div class="pk b"><div class="k">套餐 B</div><b class="t">门店 + 教练团</b>
+<dl><dt>组合</dt><dd>门店寄售或采购 + 门店试滑 + 教练团购价 + 教练带学员返佣</dd>
+<dt>适合</dt><dd>有门店、教练团和私域的俱乐部与雪具连锁</dd>
+<dt>推进中</dt><dd>黑桃、牧雪 + Vamei、深鹰、Dreamer、上道</dd>
+<dt>要点</dt><dd>教练是门店里最有说服力的店员；按区域和销量门槛设计独家，换首批进货量。</dd></dl></div>
+<div class="pk c"><div class="k">套餐 C</div><b class="t">教学与标准共建</b>
+<dl><dt>组合</dt><dd>课堂佩戴与公开课 + 教练内容 + 数据共创 / 赛事量化 + 教练视角（规划）</dd>
+<dt>适合</dt><dd>教学型俱乐部、头部教练、协会与考官、竞技队</dd>
+<dt>推进中</dt><dd>GLOW、叁石、CAMP3、SAJ、JSBA、宝安协会、北大雪队</dd>
+<dt>要点</dt><dd>先让带头人自己被数据说服，再由他们带学员；这一类是「教练视角」的种子教练来源。</dd></dl></div>
+</div>
+
+<div class="grid2" style="margin-top:16px">
+<div class="card"><div class="k">可以叠加的例子</div>
+<ul>
+<li><b>黑桃 SPADERS</b>：门店（B）+ 签约教练和 BASI 课程（C）+ 开板 party（A）。</li>
+<li><b>北大雪协</b>：开班与会员团购（A）+ 雪队竞速数据共创和北大杯（C / E）。</li>
+<li><b>宝安区滑雪协会</b>：竞技队训练数据（E）+ 进校园科普与家长会，把家长变成买单人。</li>
+<li><b>牧雪 + Vamei</b>：新疆门店（B）+ 80 名教练带课（C）+ 雪场中心体验摊位（A）。</li>
+</ul></div>
+<div class="card"><div class="k">从案例里学到的</div>
+<ul>
+<li>落地的合作基本来自引荐、或对方体验后主动找来；先在华发等雪场做体验，比远程邮件有效。</li>
+<li>教练要先被说服：先给带头人样机，再谈分销。</li>
+<li>每个活动先定衡量口径：体验人数、激活台数、成交台数。</li>
+<li>竞速场景以速度为导向，现有指标以技术滑行为主；竞技队合作先做数据共创，再定产品。</li>
+</ul></div>
+</div>
+</div></section>
+
+<section id="biz"><div class="wrap">
+<div class="sno">1.6 · 商业规划</div>
+<h2>四层收入：从卖设备，到教练在 Heygo 上卖服务</h2>
+<p class="intro">四层逐级加深。第一、二层已经在跑，负责现在的销量和口碑；第三、四层是规划，负责把教练关系变成持续收入。</p>
+<div class="ladder">
+<div class="step s1"><div class="n">第 1 层 · 已上线</div><b>渠道分销</b><p>教练、滑手、KOL 个人带货统一 10%；门店采购（100 台起）35–50%；寄售 20–45%；全渠道统一控价。</p></div>
+<div class="step s2"><div class="n">第 2 层 · 已在落地</div><b>教学工具</b><p>教练在课上、公开课、训练营里使用；学员课后自己滑也有数据。带动硬件和 Pro 订阅（¥398 / 年，$139.99 / 年）。</p></div>
+<div class="step s3"><div class="n">第 3 层 · 规划（方案 v0.1）</div><b>教练视角</b><p>教练的分析口径变成可运行的产品，学员每一趟收到这位教练风格的解读。收入：推荐奖励 → App 内付费分成 → 视频点评加价。</p></div>
+<div class="step s4"><div class="n">第 4 层 · 试点 / 在谈</div><b>B 端与授权</b><p>俱乐部与雪校的学员管理、约课平台数据接口；赛事量化（JSBA 北大湖试点、北大杯）；协会定制版本（SAJ 日本版在谈）。</p></div>
+</div>
+
+<h3 style="margin-top:34px">第 3 层「教练视角」怎么做</h3>
+<p class="intro">核心想法：每位好教练都有自己「看一趟先看什么、什么算问题、先改哪个、练什么」的判断。Heygo 把它翻译成传感器能计算的口径，在平台上运行。Heygo 自己的报告照常生成、Heygo IQ 是所有人共用的尺子，教练视角只是追加的一层解读。</p>
+<div class="tw"><table>
+<tr><th></th><th>阶段一 · 验证</th><th>阶段二 · 精选商店</th><th>阶段三 · 开放</th></tr>
+<tr><td><b>教练</b></td><td>Heygo 主动找 2–3 位，刻滑、转弯类流派优先（传感器看得到），手上已有在用 Heygo 的学员</td><td>开放申请，按流派缺口挑 10–30 位认证教练</td><td>持证教练自助申请，资质自动核验</td></tr>
+<tr><td><b>口径怎么来</b></td><td>教研陪教练开两次共创会，用 10–20 趟真实滑行写逐弯点评，作为话术样本和评测标准答案</td><td>教练在工作台自助配置，教研审核</td><td>同阶段二，加模板与示例库，系统做一致性校验</td></tr>
+<tr><td><b>学员怎么用</b></td><td>只能通过教练邀请码开通；没有设备的经邀请链接购买，激活后归因到这位教练</td><td>App 内「发现更多视角」按流派展示；邀请码继续有效</td><td>同阶段二</td></tr>
+<tr><td><b>学员看到什么</b></td><td colspan="3">单趟报告下方一张带教练署名的卡（主要问题、怎么练、练成什么样算过）；按教练定的频率推每周复盘；追问时按这位教练的口径回答；传感器看不到的上身问题，提示上传视频由教练本人点评</td></tr>
+<tr><td><b>质量控制</b></td><td>前 4 周每条分析都经教练确认后发出</td><td>改动率连续低于 30% 的教练免确认，平台抽检 10%</td><td>自动评测替代逐条确认，按质量分级和下架</td></tr>
+<tr><td><b>怎么收钱</b></td><td>不在 App 里收钱：教练线下自己收课程费，Heygo 按激活台数给推荐奖励</td><td>Pro 内含一个视角，头部教练单独付费；App 内付费扣除商店费用后与教练分成</td><td>同阶段二</td></tr>
+</table></div>
+<div class="grid3">
+<div class="card"><div class="k">设计原则 1</div><p><b>证据由程序算，AI 只挑主次和措辞。</b>「是不是问题」全部由逐弯计算判定，数字和弯号对不上证据就不发。</p></div>
+<div class="card"><div class="k">设计原则 2</div><p><b>口径不离开平台。</b>教练口径只存在 Heygo 服务器上，不下发给学员、也不经开放接口暴露；离开平台就能被复制，付费也就无从谈起。</p></div>
+<div class="card"><div class="k">设计原则 3</div><p><b>先有需求再做商店。</b>阶段一不做商店，需求由教练自带学员；避开教练多、学员少的冷启动陷阱。</p></div>
+</div>
+<div class="card" style="margin-top:16px"><div class="k">进入阶段二的四个门槛（建议值，按实际分布再定）</div>
+<ul><li>教练对 AI 草稿的改动率，第 4 周低于 30%</li><li>学员每周打开教练视角 ≥ 2 次</li><li>受邀学员中 ≥ 20% 接受视频点评等加价服务</li><li>每位教练每季带来 ≥ 5 台设备激活</li></ul>
+<p class="note">外部参照：TrainingPeaks、Final Surge 等平台已有教练训练计划市场；App 内购一般抽 30%（小开发者 15%），再与教练分账，每 100 元里教练实际约得 49–59.5 元。所以阶段一把教练动力放在服务规模、视频加价和推荐奖励上，不靠卖视角本身。</p>
+</div>
+
+<h3 style="margin-top:34px">节奏</h3>
+<div class="tw"><table>
+<tr><th>时间</th><th>中国</th><th>海外</th></tr>
+<tr><td><b>2026/27 北半球雪季</b></td><td>三个组合套餐在高校雪协、俱乐部、门店规模化复制；教练视角阶段一（2–3 位教练）</td><td>Pro Team 持续定标；SAJ 双板共建；Yuki Pro Snow 对接日本、加拿大雪校</td></tr>
+<tr><td><b>2027 Q1</b></td><td>双板模式上线，双板教练加入</td><td>日本版与 SAJ 渠道（在谈）</td></tr>
+<tr><td><b>2027 南半球雪季</b></td><td>室内雪场全年运营，持续体验和教学</td><td>新西兰、澳大利亚开售与渠道建设；CAMP3 等 SBINZ 体系训练营</td></tr>
+<tr><td><b>2027/28 雪季</b></td><td colspan="2">教练视角按阶段二门槛决定是否开精选商店；北美 PSIA-AASI 体系与欧洲渠道扩展</td></tr>
+</table></div>
+<p class="note">本轮资金用途中 35% 投向全球市场与渠道，其中包括俱乐部、雪校、雪场、教练渠道和赞助滑手与赛事。</p>
+</div></section>
+
+<!-- ================= PART 2 ================= -->
+<div class="part" id="p2"><div class="wrap">
+<div class="tag">PART 2</div>
+<h2>后续其他运动 Agent 的开发计划</h2>
+<p>Heygo 要做的不是一个个独立的运动 App，而是一个 Motion Agent：同一套「感知 → 理解 → 反馈 → 记忆」底座，每接一个新运动，只补这个运动专属的动作模型、指标和知识库。第一个新运动是双板，它也是对这套底座复用能力的第一次检验。</p>
+</div></div>
+
+<section><div class="wrap">
+<div class="sno">2.1 · 结论先看</div>
+<h2>怎么选运动、怎么扩</h2>
+<div class="concl"><ol>
+<li><b>先做「个体闭环」的运动。</b>滑雪、冲浪、跑步这类运动，表现主要取决于自己的技术动作，动作有相对标准的解法，最适合 AI 陪练。网球、足球这类对抗型运动取决于和对手的实时互动，决策链路复杂，暂不做。滑雪场景简单、动作标准，所以先做。</li>
+<li><b>第一个新运动是双板（2027 年初上线）。</b>同一套 S1 硬件，不新增硬件成本；日本双板人数约为单板的 5 倍，全球能监测弯型的双板产品目前只有 Carv。</li>
+<li><b>再往后，硬件节点决定能进哪些运动。</b>双脚只能看板子；加上胸、髋（S2）能看上下身配合；全身节点（S1.5）能进公园、跳台和其他板类与户外运动。</li>
+<li><b>最终是个人运动健康入口。</b>接入心率等第三方穿戴数据、开放接口给用户自己的 AI 工具，Agent 给出「今天怎么练、练多少」。</li>
+</ol></div>
+</div></section>
+
+<section><div class="wrap">
+<div class="sno">2.2 · Agent 底座</div>
+<h2>哪些是通用的，哪些每个运动要新做</h2>
+<p class="intro">绿色是跨运动复用的部分，橙色是每个新运动要补的部分。双板的实际开发已经按这个分法进行。</p>
+<div class="arch">
+<div class="layer g"><div class="ln">开放与生态<small>通用</small></div><div>MCP 开放接口（用户用自己的 AI 工具查询自己的数据）、Strava 同步、第三方心率接入</div><div class="lr">直接复用</div></div>
+<div class="layer g"><div class="ln">Agent 层<small>通用</small></div><div>实时语音、单趟 / 雪日报告、AI 对话、记忆与「心跳」（Agent 自己判断什么时候开口）、训练计划</div><div class="lr">直接复用，换知识库</div></div>
+<div class="layer s"><div class="ln">知识层<small>结构通用，内容专属</small></div><div>技能、能力点、技巧、问题、练习、指标六张表组成的知识图谱；双板内容库的表结构与单板完全一致，内容按 NZSIA / CSIA / PSIA / BASI 四大体系重建</div><div class="lr">每个运动重建内容</div></div>
+<div class="layer s"><div class="ln">动作理解层<small>专属</small></div><div>技术类型识别、逐弯指标、Heygo IQ 与维度、问题识别、完整弯型</div><div class="lr">每个运动新做模型与定标</div></div>
+<div class="layer g"><div class="ln">感知层<small>通用</small></div><div>佩戴自适应、传感器与器材的在线校准、切趟切段切弯、速度与坡度模型、端侧实时 SDK、断连补传；单双板通用的校准方法已申请发明专利</div><div class="lr">复用，按器材适配</div></div>
+<div class="layer g"><div class="ln">硬件<small>通用</small></div><div>S1 双脚节点（在售）→ S2 胸髋节点 → S1.5 全身节点；同一平台、同一固件与对时体系</div><div class="lr">按节点数扩展</div></div>
+</div>
+</div></section>
+
+<section id="dual"><div class="wrap">
+<div class="sno">2.3 · 双板：计划与进展</div>
+<h2>双板：第二个运动，同一套硬件，2027 年初上线</h2>
+<div class="grid3">
+<div class="card"><div class="k">为什么是双板</div><p>双板是滑雪人群的大头。日本双板人数约为单板的 5 倍，SAJ 注册会员约 4.5 万；用户年纪偏大、付费能力强、留存高。京东店铺已收到双板咨询。</p></div>
+<div class="card"><div class="k">竞争</div><p>全球能监测弯型的双板产品目前只有 Carv（只做双板、只看脚下、近期不做单板）。Heygo 同一套硬件覆盖单双板，下一代再加上身。</p></div>
+<div class="card"><div class="k">合作</div><p>与 SAJ 深度共创：SAJ 提供教学体系、考官示范与标准数据和日本渠道，Heygo 提供传感器、算法和产品。日本版产品与渠道合作在谈。</p></div>
+</div>
+
+<h3 style="margin-top:30px">产品定义</h3>
+<div class="tw"><table>
+<tr><th>模块</th><th>内容</th><th>状态</th></tr>
+<tr><td><b>技术类型识别</b></td><td>按双板教学的技术阶梯识别：犁式、半犁、平行式、小回转（短弯）、卡宾</td><td><span class="st doing">进行中</span></td></tr>
+<tr><td><b>双板 IQ</b></td><td>按技术类型分别打分，四个维度：立刃、旋转、施压、控制。首轮回归中位数随技术阶梯单调上升</td><td><span class="st doing">定标中</span></td></tr>
+<tr><td><b>逐弯指标</b></td><td>左右板分别校准（68 趟测试平均误差 3.53°），外板 / 内板立刃、侧向 G、转弯半径、两板平行度、左右转弯相似度等，与单板进阶指标同构</td><td><span class="st doing">进行中</span></td></tr>
+<tr><td><b>完整弯型</b></td><td>整趟每个弯的真实轨迹，按实际运动方向画，计入侧滑角</td><td><span class="st doing">进行中</span></td></tr>
+<tr><td><b>实时结算</b></td><td>自动判停、判缆车，停下即增量结算；与单板共用上传链路</td><td><span class="st on">已在国内上线（测试账号）</span></td></tr>
+<tr><td><b>问题与教学</b></td><td>双板内容库（四大体系）接入报告、问题识别、练习推荐和 AI 对话</td><td><span class="st plan">规划</span></td></tr>
+</table></div>
+<div class="card" style="margin-top:16px"><div class="k">首轮回归：双板 IQ 中位数随技术阶梯上升</div>
+<div class="bars">
+<div class="bar"><span>犁式</span><i style="width:70.6%"></i><b>96</b></div>
+<div class="bar"><span>半犁</span><i style="width:75%"></i><b>102</b></div>
+<div class="bar"><span>平行式</span><i style="width:83.1%"></i><b>113</b></div>
+<div class="bar"><span>小回转</span><i style="width:92.6%"></i><b>126</b></div>
+<div class="bar"><span>卡宾</span><i style="width:100%"></i><b>136</b></div>
+</div>
+<p class="note">2026-10-18 在已采集的双板数据上回归。分数会随 SAJ 标准数据定标继续调整。</p>
+</div>
+
+<h3 style="margin-top:30px">进展</h3>
+<div class="tl">
+<div class="ev"><div class="when">2026-06 ~ 09</div><div class="evc">内部和省队双板滑手持续采集；验证单板校准算法可以复用到双板</div></div>
+<div class="ev"><div class="when">2026-10-16</div><div class="evc"><b>立项开发。</b>梳理 42 个历史双板场次和单板链路里需要改造的环节，双板专用分支跑通离线结算</div></div>
+<div class="ev"><div class="when">2026-10-17 ~ 19</div><div class="evc"><b>网页版双板 App</b>（指标、IQ、完整弯型）；技术类型 IQ 方案确定</div></div>
+<div class="ev"><div class="when">2026-10-24</div><div class="evc"><b>国内实时链路上线：</b>读取 App 正常上传的数据，自动判停、判缆车，增量结算</div></div>
+<div class="ev"><div class="when">2026-11-11 ~ 22</div><div class="evc"><b>崇礼 SAJ 双板活动：</b>SAJ 考官与学员佩戴 Heygo，同步录教学视频，采集第一批标准数据</div></div>
+<div class="ev"><div class="when">2026-11-13</div><div class="evc"><b>崇礼实测：</b>用实时链路滑 5 趟、600+ 个弯，整体数据和体感对得上；按评测意见简化结果页</div></div>
+<div class="ev"><div class="when">2026-11-18</div><div class="evc"><b>实时链路 v1.1：</b>回放测试中停下后结算中位 4.7 秒。<b>SAJ 教练与另一位双板滑手对比：</b>同在 20–35 km/h，教练外板立刃多 18°（45.9° vs 27.9°），侧向 G 翻倍（1.4 g vs 0.7 g），转弯半径小近一半（5.6 m vs 10.0 m）——设备测得出两人的水平差距；IQ 只高 3 分，说明打分曲线需要拉开，已进入调整</div></div>
+<div class="ev"><div class="when">2026-11-22</div><div class="evc">《双板技术说明 v1.0》完成</div></div>
+<div class="ev"><div class="when">2026-11-30 ~ 12-04</div><div class="evc"><b>双板内容库：</b>按 NZSIA、CSIA、PSIA、BASI 四大体系官方资料建立技能、能力点、技巧、问题、练习、指标六张表，结构与单板完全一致，待教练审核</div></div>
+<div class="ev"><div class="when">2026-11 下旬</div><div class="evc">完善犁式判定、微调 IQ 权重；弯型改按实际运动方向画并加入侧滑角。SAJ 教练一次采集遇大风雪，只采到部分示范动作，第二轮安排在 12 月中旬</div></div>
+<div class="ev fut"><div class="when">2026-12（目标）</div><div class="evc"><b>双板 IQ v1 定标</b></div></div>
+<div class="ev fut"><div class="when">2027 Q1（目标）</div><div class="evc"><b>App 上线双板模式与日本版</b>；双板教练加入教练合作体系</div></div>
+<div class="ev fut"><div class="when">2027/28 雪季</div><div class="evc">单双板全线销售；北美、欧洲、日本渠道扩大</div></div>
+</div>
+<div class="card" style="margin-top:12px"><div class="k">正在攻关</div>
+<ul><li><b>IQ 区分度：</b>用 SAJ 标准数据和教练打标把不同水平滑手的分数拉开。</li><li><b>外板承重口径：</b>改用垂直雪板方向的加速度计算，先在卡宾上验证。</li><li><b>实时与整场重算一致性：</b>分段结算时的校准状态延续。</li></ul></div>
+</div></section>
+
+<section id="next"><div class="wrap">
+<div class="sno">2.4 · 双板之后</div>
+<h2>从双脚到全身：硬件节点打开更多运动</h2>
+<p class="intro">每一代都复用前一代的算法、数据和用户。节点越多，能分析的运动越多。</p>
+<div class="tw"><table>
+<tr><th>阶段</th><th>产品与能力</th><th>打开的运动和场景</th><th>状态与时间</th></tr>
+<tr><td><b>S1 · 双脚</b></td><td>单板双脚传感器</td><td>单板</td><td><span class="st on">在售</span></td></tr>
+<tr><td><b>S1 双板模式</b></td><td>同一套硬件装在双板雪鞋上</td><td>双板</td><td><span class="st doing">2027 年初 App 上线</span></td></tr>
+<tr><td><b>S2 · 胸 + 髋</b></td><td>低成本多节点（单节点成本目标 30 元以内）；滑雪套装 2 个节点与 S1 合并；VR 套装 6 个节点兼容 SlimeVR 开源全身追踪生态</td><td>单双板上下身配合；VR 全身追踪（全年使用，平衡滑雪季节性）</td><td><span class="st doing">原型开发中</span> 2027 Q1 EVT，Q3 上市准备</td></tr>
+<tr><td><b>S1.5 · 全身</b></td><td>双脚 + 骨盆 + 胸口 4 个节点，最多约 16 个；自研 2.4G 时隙网络，节点对时目标小于 100 µs</td><td>公园、跳台、野雪；其他板类与户外运动；雪场上的低成本动捕真值采集</td><td><span class="st plan">方案完成</span> 2027 Q3 原型，2027/28 雪季实测</td></tr>
+<tr><td><b>运动服</b></td><td>与一家户外面料供应商做技术验证，把传感器做进运动服</td><td>全身穿戴</td><td><span class="st plan">预研</span> 已完成样衣拆解和电路板打样</td></tr>
+</table></div>
+<p class="note">为什么要上身：S1 线上报出的 17,674 次滑行问题中，48.4% 的原因是重心或身体姿态，只靠脚上传感器只能推测。公开数据集上，只有双脚时膝角误差 16.4°，多一个身体节点降到 8.6°。</p>
+
+<h3 style="margin-top:30px">候选运动的判断</h3>
+<div class="tw"><table>
+<tr><th>运动</th><th>类型</th><th>和现有能力的距离</th><th>需要什么</th><th>判断</th></tr>
+<tr><td><b>双板</b></td><td>个体闭环 · 雪上板类</td><td>最近：同一硬件、同一感知层</td><td>动作模型、IQ 定标、知识库</td><td><span class="st doing">进行中</span></td></tr>
+<tr><td><b>单板 / 双板公园与跳台</b></td><td>个体闭环 · 雪上</td><td>近：同一雪场、同一用户</td><td>全身姿态（S1.5）</td><td><span class="st plan">随 S1.5</span></td></tr>
+<tr><td><b>冲浪、陆冲（冲浪滑板）</b></td><td>个体闭环 · 板类</td><td>中：板类转弯与立刃逻辑相近，和滑雪季节互补</td><td>防水节点（S2 目标 IP68）、新器材的校准与动作模型</td><td><span class="st plan">方向</span></td></tr>
+<tr><td><b>跑步、骑行等</b></td><td>个体闭环 · 大众</td><td>远：已有成熟的手表与 App</td><td>Heygo 做 Agent 层，接入第三方穿戴数据，而不是做硬件</td><td><span class="st plan">随健康入口</span></td></tr>
+<tr><td><b>网球、足球等</b></td><td>动态开放 · 对抗</td><td>远：表现取决于和对手的互动</td><td>多人、视觉与实时决策</td><td>暂不做</td></tr>
+</table></div>
+<p class="note">「个体闭环 / 动态开放」的分法和「滑雪、冲浪、陆冲」的方向来自公司 Motion Agent 规划；冲浪、陆冲和跑步目前只是方向判断，没有排期。</p>
+</div></section>
+
+<section><div class="wrap">
+<div class="sno">2.5 · Agent 演进与健康入口</div>
+<h2>Agent 从「会说」到「会陪」，再到个人运动健康入口</h2>
+<div class="grid3">
+<div class="card"><div class="k">算法 1.0 · 感知</div><p>测准每一个弯：校准、切弯、逐弯指标、Heygo IQ。<br><span class="st on">已上线</span></p></div>
+<div class="card"><div class="k">算法 2.0 · 理解</div><p>动作图谱、逐弯数据结构、问题归因、个人画像；IMU 基础模型自监督预训练、IMU 与视频跨模态对齐。<br><span class="st doing">进行中</span></p></div>
+<div class="card"><div class="k">算法 3.0 · Human Model</div><p>理解一个人的运动方式，主动陪练；跨运动共用一个「人」的模型。<br><span class="st plan">规划</span></p></div>
+</div>
+<div class="tw"><table>
+<tr><th>能力</th><th>做什么</th><th>状态</th></tr>
+<tr><td><b>训练计划</b></td><td>选择训练目标，按目标给练习和验收</td><td><span class="st on">0.5 版已上线（App 1.2.0）</span></td></tr>
+<tr><td><b>记忆与心跳</b></td><td>记住「今天对你说过什么」「你说过想练什么、练得怎样」；Agent 自己判断什么时候开口</td><td><span class="st doing">开发中，将在实验室测试</span></td></tr>
+<tr><td><b>MCP 开放接口</b></td><td>用户把自己的 AI 工具（Claude、ChatGPT 等）接到 Heygo，查询自己的滑行数据；只开放结果，不暴露算法</td><td><span class="st on">12/1 起实验室开放，审核制</span></td></tr>
+<tr><td><b>第三方穿戴</b></td><td>iPhone 已能实时拿到 Apple Watch 和 AirPods Pro 3 的心率；耳机头部姿态</td><td><span class="st doing">技术验证</span></td></tr>
+<tr><td><b>Strava 同步</b></td><td>滑行记录一键同步到 Strava，技术链路已跑通</td><td><span class="st doing">链路已跑通</span></td></tr>
+<tr><td><b>运动处方</b></td><td>把运动数据和心率、睡眠、恢复数据打通，给出「今天怎么练、练多少」</td><td><span class="st plan">规划（第三步）</span></td></tr>
+</table></div>
+<div class="concl" style="margin-top:22px"><ol>
+<li><b>第一步 · 滑雪搭子：</b>先把单板做到最深，再用同一套硬件进入双板市场（与 SAJ 共建标准，2027 年初上线双板模式和日本版）。</li>
+<li><b>第二步 · 运动智能终端：</b>从双脚两个节点扩到全身多节点（S2、S1.5），覆盖更多板类与户外运动，并兼容 VR 全身追踪生态。</li>
+<li><b>第三步 · 个人运动健康入口：</b>运动数据与心率、睡眠、恢复打通，长期成为每个人的 Motion Agent。</li>
+</ol></div>
+<p class="note">核心算法的保护方式：对外只提供结果和接口，不提供原理、公式和模型；S2 兼容开源生态，开放范围单独定规则。</p>
+</div></section>
+
+<footer class="foot"><div class="wrap">Heygo · 深圳市比特天空科技有限公司 / Heygo, Inc. · 资料截至 2026 年 12 月 8 日。标「规划」「目标」的内容和时间以实际发布为准；合作方的规模数据来自对方介绍。</div></footer>
+</body>
+</html>
