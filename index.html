@@ -131,7 +131,7 @@ td.c{text-align:center}
 <p class="lead">这份材料回答两个问题：Heygo 和滑雪教练怎么合作、商业上怎么规划；滑雪之后，其他运动的 Agent 怎么做。所有进展按「已上线 / 进行中 / 规划」标注，数据截至 2026 年 12 月 8 日。</p>
 <div class="qs">
 <a href="#p1"><span class="tag">PART 1</span><b>跟滑雪教练如何合作，商业上怎么规划</b><span>全球考官与教练的合作、中国教练 / 协会 / 俱乐部的案例与方式，哪些方式可以组合，以及四层收入的规划。</span></a>
-<a href="#p2"><span class="tag">PART 2</span><b>后续其他运动 Agent 的开发计划</b><span>一套「感知 → 理解 → 反馈 → 记忆」底座，第一个新运动是双板（2027 年初上线），之后按硬件节点扩到更多板类与户外运动。</span></a>
+<a href="#p2"><span class="tag">PART 2</span><b>后续其他运动 Agent 的开发计划</b><span>一套「感知 → 理解 → 反馈 → 记忆」底座，第一个新运动是双板（2027 年初上线）；技术主线是用 IMU 复现全身姿态，之后不只限于板类，网球、高尔夫等运动也可以迁移。</span></a>
 </div>
 <div class="kpis">
 <div class="kpi"><b>6 国 · 7 大体系</b><span>考官与教练参与教学体系和算法定标</span></div>
@@ -339,16 +339,17 @@ td.c{text-align:center}
 <div class="part" id="p2"><div class="wrap">
 <div class="tag">PART 2</div>
 <h2>后续其他运动 Agent 的开发计划</h2>
-<p>Heygo 要做的不是一个个独立的运动 App，而是一个 Motion Agent：同一套「感知 → 理解 → 反馈 → 记忆」底座，每接一个新运动，只补这个运动专属的动作模型、指标和知识库。第一个新运动是双板，它也是对这套底座复用能力的第一次检验。</p>
+<p>Heygo 要做的不是一个个独立的运动 App，而是一个 Motion Agent：同一套「感知 → 理解 → 反馈 → 记忆」底座，每接一个新运动，只补这个运动专属的动作模型、指标和知识库。第一个新运动是双板，它也是对这套底座复用能力的第一次检验。贯穿始终的技术主线是「用 IMU 复现全身姿态」：姿态复现得越完整，Agent 能迁移到的运动就越多。</p>
 </div></div>
 
 <section><div class="wrap">
 <div class="sno">2.1 · 结论先看</div>
 <h2>怎么选运动、怎么扩</h2>
 <div class="concl"><ol>
-<li><b>先做「个体闭环」的运动。</b>滑雪、冲浪、跑步这类运动，表现主要取决于自己的技术动作，动作有相对标准的解法，最适合 AI 陪练。网球、足球这类对抗型运动取决于和对手的实时互动，决策链路复杂，暂不做。滑雪场景简单、动作标准，所以先做。</li>
+<li><b>先做「个体闭环」的运动。</b>滑雪、冲浪、跑步这类运动，表现主要取决于自己的技术动作，动作有相对标准的解法，最适合 AI 陪练。滑雪场景简单、动作标准，所以先做。</li>
 <li><b>第一个新运动是双板（2027 年初上线）。</b>同一套 S1 硬件，不新增硬件成本；日本双板人数约为单板的 5 倍，全球能监测弯型的双板产品目前只有 Carv。</li>
-<li><b>再往后，硬件节点决定能进哪些运动。</b>双脚只能看板子；加上胸、髋（S2）能看上下身配合；全身节点（S1.5）能进公园、跳台和其他板类与户外运动。</li>
+<li><b>技术主线是用 IMU 复现全身姿态。</b>现在两只脚上的传感器已经能复现下半身姿态；下一步把传感器做进护具和衣服，采集全身数据，训练出用少量 IMU 复现全身姿态的算法。</li>
+<li><b>姿态复现成熟后，迁移不只限于板类。</b>网球、高尔夫等运动，在手腕或其他部位佩戴传感器，复现出全身姿态，就能用同一个 Agent 做更高精度的运动闭环。</li>
 <li><b>最终是个人运动健康入口。</b>接入心率等第三方穿戴数据、开放接口给用户自己的 AI 工具，Agent 给出「今天怎么练、练多少」。</li>
 </ol></div>
 </div></section>
@@ -361,6 +362,7 @@ td.c{text-align:center}
 <div class="layer g"><div class="ln">开放与生态<small>通用</small></div><div>MCP 开放接口（用户用自己的 AI 工具查询自己的数据）、Strava 同步、第三方心率接入</div><div class="lr">直接复用</div></div>
 <div class="layer g"><div class="ln">Agent 层<small>通用</small></div><div>实时语音、单趟 / 雪日报告、AI 对话、记忆与「心跳」（Agent 自己判断什么时候开口）、训练计划</div><div class="lr">直接复用，换知识库</div></div>
 <div class="layer s"><div class="ln">知识层<small>结构通用，内容专属</small></div><div>技能、能力点、技巧、问题、练习、指标六张表组成的知识图谱；双板内容库的表结构与单板完全一致，内容按 NZSIA / CSIA / PSIA / BASI 四大体系重建</div><div class="lr">每个运动重建内容</div></div>
+<div class="layer g"><div class="ln">全身姿态复现<small>通用 · 跨运动迁移的关键</small></div><div>由少量 IMU 复现人体姿态：已能用双脚两个传感器复现下半身；下一步结合护具、衣服上的传感器训练全身姿态模型。不同运动只换佩戴位置（脚、腕、胸、髋），姿态模型共用</div><div class="lr">复用，按佩戴位置适配</div></div>
 <div class="layer s"><div class="ln">动作理解层<small>专属</small></div><div>技术类型识别、逐弯指标、Heygo IQ 与维度、问题识别、完整弯型</div><div class="lr">每个运动新做模型与定标</div></div>
 <div class="layer g"><div class="ln">感知层<small>通用</small></div><div>佩戴自适应、传感器与器材的在线校准、切趟切段切弯、速度与坡度模型、端侧实时 SDK、断连补传；单双板通用的校准方法已申请发明专利</div><div class="lr">复用，按器材适配</div></div>
 <div class="layer g"><div class="ln">硬件<small>通用</small></div><div>S1 双脚节点（在售）→ S2 胸髋节点 → S1.5 全身节点；同一平台、同一固件与对时体系</div><div class="lr">按节点数扩展</div></div>
@@ -419,8 +421,17 @@ td.c{text-align:center}
 
 <section id="next"><div class="wrap">
 <div class="sno">2.4 · 双板之后</div>
-<h2>从双脚到全身：硬件节点打开更多运动</h2>
-<p class="intro">每一代都复用前一代的算法、数据和用户。节点越多，能分析的运动越多。</p>
+<h2>从双脚到全身：姿态复现打开更多运动</h2>
+<p class="intro">每一代都复用前一代的算法、数据和用户。能复现的身体部位越多，Agent 能分析的运动就越多。</p>
+<h3 style="margin-top:24px">技术主线：用 IMU 复现全身姿态</h3>
+<div class="tw"><table>
+<tr><th>阶段</th><th>做什么</th><th>得到什么</th><th>状态</th></tr>
+<tr><td><b>1 · 下半身</b></td><td>用单板 / 双板雪鞋上的两个传感器复现下半身姿态</td><td>脚、膝、髋的动作与板子的关系；单板、双板通用</td><td><span class="st on">已实现</span></td></tr>
+<tr><td><b>2 · 全身数据</b></td><td>把传感器与护具、衣服结合（运动服已在与一家户外面料供应商做技术验证；S2、S1.5 身体节点），在真实雪场采集全身数据</td><td>上身姿态的真实数据，同时作为训练真值</td><td><span class="st doing">进行中</span></td></tr>
+<tr><td><b>3 · 全身复现模型</b></td><td>用采集到的数据训练「少量 IMU → 全身姿态」的算法，逐步减少需要佩戴的传感器数量</td><td>用户只戴少量传感器，也能看到全身动作</td><td><span class="st plan">规划</span></td></tr>
+<tr><td><b>4 · 跨运动迁移</b></td><td>在手腕或其他部位佩戴传感器，用同一套全身姿态模型复现动作</td><td>网球、高尔夫等非板类运动的高精度运动闭环</td><td><span class="st plan">规划</span></td></tr>
+</table></div>
+<h3 style="margin-top:30px">硬件路线</h3>
 <div class="tw"><table>
 <tr><th>阶段</th><th>产品与能力</th><th>打开的运动和场景</th><th>状态与时间</th></tr>
 <tr><td><b>S1 · 双脚</b></td><td>单板双脚传感器</td><td>单板</td><td><span class="st on">在售</span></td></tr>
@@ -429,7 +440,7 @@ td.c{text-align:center}
 <tr><td><b>S1.5 · 全身</b></td><td>双脚 + 骨盆 + 胸口 4 个节点，最多约 16 个；自研 2.4G 时隙网络，节点对时目标小于 100 µs</td><td>公园、跳台、野雪；其他板类与户外运动；雪场上的低成本动捕真值采集</td><td><span class="st plan">方案完成</span> 2027 Q3 原型，2027/28 雪季实测</td></tr>
 <tr><td><b>运动服</b></td><td>与一家户外面料供应商做技术验证，把传感器做进运动服</td><td>全身穿戴</td><td><span class="st plan">预研</span> 已完成样衣拆解和电路板打样</td></tr>
 </table></div>
-<p class="note">为什么要上身：S1 线上报出的 17,674 次滑行问题中，48.4% 的原因是重心或身体姿态，只靠脚上传感器只能推测。公开数据集上，只有双脚时膝角误差 16.4°，多一个身体节点降到 8.6°。</p>
+<p class="note">为什么要上身：S1 线上报出的 17,674 次滑行问题中，48.4% 的原因是重心或身体姿态，身上需要有传感器，才能测出而不是推测上身动作。</p>
 
 <h3 style="margin-top:30px">候选运动的判断</h3>
 <div class="tw"><table>
@@ -438,9 +449,10 @@ td.c{text-align:center}
 <tr><td><b>单板 / 双板公园与跳台</b></td><td>个体闭环 · 雪上</td><td>近：同一雪场、同一用户</td><td>全身姿态（S1.5）</td><td><span class="st plan">随 S1.5</span></td></tr>
 <tr><td><b>冲浪、陆冲（冲浪滑板）</b></td><td>个体闭环 · 板类</td><td>中：板类转弯与立刃逻辑相近，和滑雪季节互补</td><td>防水节点（S2 目标 IP68）、新器材的校准与动作模型</td><td><span class="st plan">方向</span></td></tr>
 <tr><td><b>跑步、骑行等</b></td><td>个体闭环 · 大众</td><td>远：已有成熟的手表与 App</td><td>Heygo 做 Agent 层，接入第三方穿戴数据，而不是做硬件</td><td><span class="st plan">随健康入口</span></td></tr>
-<tr><td><b>网球、足球等</b></td><td>动态开放 · 对抗</td><td>远：表现取决于和对手的互动</td><td>多人、视觉与实时决策</td><td>暂不做</td></tr>
+<tr><td><b>网球、高尔夫</b></td><td>挥拍 / 挥杆技术动作</td><td>中：动作标准、可重复，技术好坏体现在全身配合</td><td>手腕等部位佩戴传感器 + 全身姿态复现模型</td><td><span class="st plan">随全身姿态复现</span></td></tr>
+<tr><td><b>足球、篮球等团队对抗</b></td><td>动态开放 · 多人</td><td>远：表现取决于和对手、队友的实时互动</td><td>多人、视觉与实时决策</td><td>暂不做</td></tr>
 </table></div>
-<p class="note">「个体闭环 / 动态开放」的分法和「滑雪、冲浪、陆冲」的方向来自公司 Motion Agent 规划；冲浪、陆冲和跑步目前只是方向判断，没有排期。</p>
+<p class="note">冲浪、陆冲、跑步、网球、高尔夫目前是方向判断，没有排期；节奏取决于全身姿态复现模型的进展。</p>
 </div></section>
 
 <section><div class="wrap">
